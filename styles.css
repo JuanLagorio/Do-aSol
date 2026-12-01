@@ -503,6 +503,8 @@ section { padding: 0; }
   transition: transform .6s var(--ease);
 }
 .product-card:hover .product-card-img img { transform: scale(calc(var(--z, 1.2) * 1.07)) rotate(-2deg); }
+/* data-cover: la foto llena el recuadro (fotos con fondo de color, igual que `cover` en productos.js) */
+.product-card[data-cover] .product-card-img img { object-fit: cover; mix-blend-mode: normal; filter: none; --z: 1; }
 
 .product-card-body { padding: 14px 18px 0; flex: 1; }
 .product-card-name {
@@ -803,6 +805,7 @@ footer { background: #171513; color: rgba(255,255,255,.7); padding: 52px 24px 28
   /* El recuadro es más ancho que alto: menos zoom que en la tarjeta, así no se corta */
   transform: scale(calc(var(--z, 1.2) * .8));
 }
+.pmodal-img-wrap[data-cover] img { object-fit: cover; mix-blend-mode: normal; filter: none; transform: none; }
 .pmodal-body { padding: 24px 28px 28px; }
 .pmodal-body h2 {
   font-family: var(--f-display);

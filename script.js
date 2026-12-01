@@ -146,6 +146,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
         const z = card.style.getPropertyValue('--z');
         if (z) imgWrap.style.setProperty('--z', z);
         else imgWrap.style.removeProperty('--z');
+        imgWrap.toggleAttribute('data-cover', card.hasAttribute('data-cover'));
       }
       openModal(modalName, desc, img, modalVol, cartId, price);
     });

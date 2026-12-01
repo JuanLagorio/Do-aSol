@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261109" />
+  <link rel="stylesheet" href="styles.css?v=20261201" />
 </head>
 <body>
 
@@ -59,7 +59,8 @@
   <main>
 
     <!-- PRODUCTOS — mismas categorías, orden y fotos que la tienda de donasol.com.uy.
-         data-cat da el color de fondo de la foto; style="--z:…" la agranda (igual que `zoom` en productos.js). -->
+         data-cat da el color de fondo de la foto; style="--z:…" la agranda (igual que `zoom` en productos.js);
+         data-cover hace que la foto llene el recuadro (igual que `cover`). -->
     <section id="productos">
 
       <!-- Banner cliente personalizado (oculto por defecto) -->
@@ -557,6 +558,21 @@
             </div>
           </div>
 
+          <div class="product-card reveal reveal-delay-1" data-category="textil" data-cat="textil" data-id="repasador-fajinador" data-cover>
+            <div class="product-card-category">Textil</div>
+            <div class="product-card-img">
+              <img src="Fotos%20Dona%20sol/Repasador_fajinador.jpg" alt="Repasador Fajinador" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-name">Repasador Fajinador</div>
+              <div class="product-card-desc">De microfibra, de 45x50 cm. Para secar y fajinar vajilla, copas y cubiertos.</div>
+            </div>
+            <div class="product-card-footer">
+              <span class="product-card-volume">5 unid.</span>
+              <span class="product-card-price"></span>
+            </div>
+          </div>
+
           <div class="product-card reveal reveal-delay-1" data-category="textil" data-cat="textil" data-id="guantes-negros" style="--z:1.05">
             <div class="product-card-category">Textil</div>
             <div class="product-card-img">
@@ -854,6 +870,6 @@
   })();
   </script>
 
-  <script src="script.js?v=20261109"></script>
+  <script src="script.js?v=20261201"></script>
 </body>
 </html>

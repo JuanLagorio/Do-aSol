@@ -466,39 +466,40 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
   <script src="firebase-init.js"></script>
+  <script src="botellas.js"></script>
 
   <script>
   // ── Lista de productos ────────────────────────────────────────────────────
   var PRODUCTOS = [
     { id: 'multiuso',            nombre: 'Limpiador Multiuso',         sizes: [{label:'5L',key:'5L'}] },
-    { id: 'limpiavidrios',       nombre: 'Limpia Vidrios' },
-    { id: 'lavandina',           nombre: 'Lavandina' },
+    { id: 'limpiavidrios',       nombre: 'Limpia Vidrios',             sizes: [{label:'1L',key:'1L'},{label:'2L',key:''}] },
+    { id: 'lavandina',           nombre: 'Lavandina',                  sizes: [{label:'1L',key:'1L'},{label:'10L',key:''}] },
     { id: 'desinfectante',       nombre: 'Limpiador Desinfectante',          sizes: [{label:'5L',key:'5L'},{label:'10L',key:'10L'}] },
     { id: 'amonio-cuaternario',  nombre: 'Amonio Cuaternario' },
     { id: 'cremoso',             nombre: 'Limpiador Cremoso' },
     { id: 'alcohol-gel',         nombre: 'Alcohol en Gel',             sizes: [{label:'1L',key:'1L'},{label:'5L',key:'5L'}] },
-    { id: 'desodorante',         nombre: 'Desodorante Bactericida' },
-    { id: 'jabon-manos',         nombre: 'Shampoo para Manos' },
+    { id: 'desodorante',         nombre: 'Desodorante Bactericida',    sizes: [{label:'1L',key:'1L'},{label:'10L',key:''}] },
+    { id: 'jabon-manos',         nombre: 'Shampoo para Manos',         sizes: [{label:'500ml',key:'500ml'},{label:'5L',key:''}] },
     { id: 'rejillas',            nombre: 'Rejillas' },
     { id: 'guantes-negros',      nombre: 'Guantes de Látex Negros' },
     { id: 'guantes-amarillos',   nombre: 'Guantes de Látex Amarillos' },
-    { id: 'jabon-ropa',          nombre: 'Detergente Líquido' },
-    { id: 'jabon-liquido-economico', nombre: 'Detergente Líquido Económico' },
+    { id: 'jabon-ropa',          nombre: 'Detergente Líquido',         sizes: [{label:'1L',key:'1L'},{label:'10L',key:''}] },
+    { id: 'jabon-liquido-economico', nombre: 'Detergente Líquido Económico', sizes: [{label:'1L',key:'1L'},{label:'10L',key:''}] },
     { id: 'suavizante',          nombre: 'Suavizante',                 sizes: [{label:'5L',key:''},{label:'10L',key:'10L'}] },
-    { id: 'ideal',               nombre: 'Jabón Lavarropas Dúo',     sizes: [{label:'5L',key:'5L'},{label:'10L',key:'10L'}] },
+    { id: 'ideal',               nombre: 'Jabón Lavarropas Dúo',     sizes: [{label:'1L',key:'1L'},{label:'5L',key:'5L'},{label:'10L',key:'10L'}] },
     { id: 'shampoo-lavarropas',  nombre: 'Shampoo para Lavarropas',    sizes: [{label:'5L',key:''},{label:'10L',key:'10L'}] },
     { id: 'cera-pisos',          nombre: 'Cera al Agua' },
-    { id: 'desengrasante',       nombre: 'Desengrasante' },
+    { id: 'desengrasante',       nombre: 'Desengrasante',              sizes: [{label:'1L',key:'1L'},{label:'5L',key:''}] },
     { id: 'alcohol',             nombre: 'Alcohol Líquido 70 %',            sizes: [{label:'1L',key:'1L'},{label:'5L',key:'5L'},{label:'10L',key:'10L'}] },
     { id: 'soda-caustica',       nombre: 'Soda Cáustica Líquida',              sizes: [{label:'5L',key:'5L'},{label:'10L',key:'10L'}] },
     { id: 'hipoclorito',         nombre: 'Hipoclorito de Sodio' },
-    { id: 'vinagre',             nombre: 'Vinagre de Limpieza',        sizes: [{label:'5L',key:'5L'},{label:'10L',key:'10L'}] },
+    { id: 'vinagre',             nombre: 'Vinagre de Limpieza',        sizes: [{label:'1L',key:'1L'},{label:'5L',key:'5L'},{label:'10L',key:'10L'}] },
     { id: 'bolsas-residuos-100x120', nombre: 'Bolsas de Residuos 1 × 1,20 m (por kg)' },
     { id: 'bolsas-residuos-52x60',   nombre: 'Bolsas de Residuos 52 × 60 cm (por kg)' },
     { id: 'perfumador',          nombre: 'Perfumador Textil',                 sizes: [{label:'½L',key:'500ml'},{label:'1L',key:'1L'}] },
     { id: 'emulsion-neumaticos', nombre: 'Emulsión Neumáticos' },
     { id: 'emulsion-plasticos',  nombre: 'Emulsión Plásticos' },
-    { id: 'mulcit',              nombre: 'Multiuso Cítrico',  sizes: [{label:'5L',key:'5L'},{label:'10L',key:'10L'}] },
+    { id: 'mulcit',              nombre: 'Multiuso Cítrico',  sizes: [{label:'1L',key:'1L'},{label:'5L',key:'5L'},{label:'10L',key:'10L'}] },
     { id: 'esencia',             nombre: 'Esencia Desodorante' },
     { id: 'panos-de-piso',       nombre: 'Paños de Piso',              sizes: [{label:'6 unid.',key:'6u'},{label:'25 unid.',key:'25u'}] },
     { id: 'franelas',            nombre: 'Franelas' },
@@ -592,11 +593,12 @@
         p.sizes.forEach(function(s) {
           var key = s.key ? p.id + '_' + s.key : p.id;
           var val = basePrices[key] !== undefined ? basePrices[key] : '';
+          var sug = window.PRECIOS_BOTELLA && window.PRECIOS_BOTELLA[key] !== undefined ? String(window.PRECIOS_BOTELLA[key]) : '—';
           var tr  = document.createElement('tr');
           tr.innerHTML =
             '<td>' + escHtml(p.nombre) + ' <span class="size-badge">' + escHtml(s.label) + '</span></td>' +
             '<td><input type="number" class="price-input" data-id="' + key + '"' +
-            ' value="' + val + '" min="0" step="1" placeholder="—" /></td>';
+            ' value="' + val + '" min="0" step="1" placeholder="' + sug + '" /></td>';
           tbody.appendChild(tr);
         });
       } else {
@@ -745,7 +747,8 @@
       if (p.sizes) {
         p.sizes.forEach(function(s) {
           var key  = s.key ? p.id + '_' + s.key : p.id;
-          var base = basePrices[key] !== undefined ? '$' + basePrices[key] : '—';
+          var bot  = window.PRECIOS_BOTELLA && window.PRECIOS_BOTELLA[key];
+          var base = basePrices[key] !== undefined ? '$' + basePrices[key] : (bot !== undefined ? '$' + bot : '—');
           var val  = clientPrices[key] !== undefined ? clientPrices[key] : '';
           var tr   = document.createElement('tr');
           tr.innerHTML =

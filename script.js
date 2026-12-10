@@ -514,6 +514,10 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
   document.querySelectorAll('.product-card[data-sizes]').forEach(function(card) {
     var sizes   = parseSizes(card.dataset.sizes);
     var id      = card.dataset.id;
+    // De entrada, el bidón: el primer tamaño que no sea botella de 1 L / 500 ml
+    var botellas = window.PRECIOS_BOTELLA || {};
+    var def = 0;
+    for (var k = 0; k < sizes.length; k++) { if (!(id + '_' + sizes[k].key in botellas)) { def = k; break; } }
     var footer  = card.querySelector('.product-card-footer');
     var volEl   = card.querySelector('.product-card-volume');
     if (!footer) return;
@@ -528,7 +532,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     sizes.forEach(function(s, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'size-btn' + (i === 0 ? ' active' : '');
+      btn.className = 'size-btn' + (i === def ? ' active' : '');
       btn.textContent = s.label;
 
       btn.addEventListener('click', function(e) {
@@ -562,8 +566,8 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     else         footer.appendChild(group);
 
     // Set default selection
-    card.dataset.selectedSize      = sizes[0].key;
-    card.dataset.selectedSizeLabel = sizes[0].label;
+    card.dataset.selectedSize      = sizes[def].key;
+    card.dataset.selectedSizeLabel = sizes[def].label;
   });
 })();
 

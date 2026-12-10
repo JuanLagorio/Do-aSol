@@ -13,3 +13,18 @@ window.PRECIOS_BOTELLA = {
   'jabon-manos_500ml': 249,
   'desodorante_1L': 119
 };
+
+/* Kits: precio por defecto (el mismo que la web). El panel lo puede cambiar. */
+window.PRECIOS_KITS = {
+  'kit-cocina': 450,
+  'kit-bano-ropa': 690,
+  'kit-los-dos': 1050,
+  'kit-5-colores': 990,
+  'kit-gondola': 1010
+};
+
+/* Precio sugerido (botella o kit) para una clave del panel */
+window.precioSugerido = function (key) {
+  var a = window.PRECIOS_BOTELLA || {}, b = window.PRECIOS_KITS || {};
+  return key in a ? a[key] : (key in b ? b[key] : undefined);
+};

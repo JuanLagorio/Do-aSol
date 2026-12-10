@@ -33,6 +33,7 @@
   --tint-autos:    #EFECE7;
   --tint-textil:   #FCEAE2;
   --tint-papeles:  #F1EBDE;
+  --tint-kits:     #FFF0C2;
   --ease:       cubic-bezier(.2,.8,.2,1);
 
   --f-display:  'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -436,6 +437,7 @@ section { padding: 0; }
 [data-cat="autos"]    { --tint: var(--tint-autos); }
 [data-cat="textil"]   { --tint: var(--tint-textil); }
 [data-cat="papeles"]  { --tint: var(--tint-papeles); }
+[data-cat="kits"]     { --tint: var(--tint-kits); }
 
 .product-card {
   position: relative;

@@ -466,7 +466,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
   <script src="firebase-init.js"></script>
-  <script src="botellas.js"></script>
+  <script src="botellas.js?v=20261210b"></script>
 
   <script>
   // ── Lista de productos ────────────────────────────────────────────────────
@@ -499,6 +499,11 @@
     { id: 'perfumador',          nombre: 'Perfumador Textil',                 sizes: [{label:'½L',key:'500ml'},{label:'1L',key:'1L'}] },
     { id: 'emulsion-neumaticos', nombre: 'Emulsión Neumáticos' },
     { id: 'emulsion-plasticos',  nombre: 'Emulsión Plásticos' },
+    { id: 'kit-cocina',          nombre: 'Kit Cocina' },
+    { id: 'kit-bano-ropa',       nombre: 'Kit Baño y Ropa' },
+    { id: 'kit-los-dos',         nombre: 'Kit Los dos (Cocina + Baño y Ropa)' },
+    { id: 'kit-5-colores',       nombre: 'Kit Sistema 5 Colores' },
+    { id: 'kit-gondola',         nombre: 'Kit Góndola' },
     { id: 'mulcit',              nombre: 'Multiuso Cítrico',  sizes: [{label:'1L',key:'1L'},{label:'5L',key:'5L'},{label:'10L',key:'10L'}] },
     { id: 'esencia',             nombre: 'Esencia Desodorante' },
     { id: 'panos-de-piso',       nombre: 'Paños de Piso',              sizes: [{label:'6 unid.',key:'6u'},{label:'25 unid.',key:'25u'}] },
@@ -603,11 +608,12 @@
         });
       } else {
         var val = basePrices[p.id] !== undefined ? basePrices[p.id] : '';
+        var sug1 = window.precioSugerido ? window.precioSugerido(p.id) : undefined;
         var tr  = document.createElement('tr');
         tr.innerHTML =
           '<td>' + escHtml(p.nombre) + '</td>' +
           '<td><input type="number" class="price-input" data-id="' + p.id + '"' +
-          ' value="' + val + '" min="0" step="1" placeholder="—" /></td>';
+          ' value="' + val + '" min="0" step="1" placeholder="' + (sug1 !== undefined ? sug1 : '—') + '" /></td>';
         tbody.appendChild(tr);
       }
     });
@@ -759,7 +765,8 @@
           tbody.appendChild(tr);
         });
       } else {
-        var base = basePrices[p.id] !== undefined ? '$' + basePrices[p.id] : '—';
+        var sug2 = window.precioSugerido ? window.precioSugerido(p.id) : undefined;
+        var base = basePrices[p.id] !== undefined ? '$' + basePrices[p.id] : (sug2 !== undefined ? '$' + sug2 : '—');
         var val  = clientPrices[p.id] !== undefined ? clientPrices[p.id] : '';
         var tr   = document.createElement('tr');
         tr.innerHTML =

@@ -104,6 +104,7 @@
         <div class="catalog-toolbar">
           <div class="category-tabs" id="filter-bar">
             <button class="tab-btn active" data-filter="todos" aria-pressed="true">Todos</button>
+            <button class="tab-btn" data-filter="kits" aria-pressed="false">Kits</button>
             <button class="tab-btn" data-filter="limpieza" aria-pressed="false">Limpieza</button>
             <button class="tab-btn" data-filter="lavado" aria-pressed="false">Ropa y vajilla</button>
             <button class="tab-btn" data-filter="higiene" aria-pressed="false">Higiene</button>
@@ -116,6 +117,83 @@
         </div>
 
         <div class="products-grid">
+
+          <!-- ── KITS (precio por defecto en botellas.js → PRECIOS_KITS; el panel lo puede cambiar) ── -->
+          <div class="product-card reveal" data-category="hogar" data-cat="kits" data-id="kit-cocina" style="--z:1">
+            <div class="product-card-category">Kits</div>
+            <div class="product-card-img">
+              <img src="Fotos%20Dona%20sol/kit-cocina.svg" alt="Kit Cocina" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-name">Kit Cocina</div>
+              <div class="product-card-desc">Shampoo, desengrasante, multiuso cítrico y lavandina, de 1 L cada uno.</div>
+            </div>
+            <div class="product-card-footer">
+              <span class="product-card-volume">4 × 1L</span>
+              <span class="product-card-price"></span>
+            </div>
+          </div>
+
+          <div class="product-card reveal reveal-delay-1" data-category="hogar" data-cat="kits" data-id="kit-bano-ropa" style="--z:1">
+            <div class="product-card-category">Kits</div>
+            <div class="product-card-img">
+              <img src="Fotos%20Dona%20sol/kit-bano-ropa.svg" alt="Kit Baño y Ropa" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-name">Kit Baño y Ropa</div>
+              <div class="product-card-desc">Shampoo para manos (500 ml), desodorante bactericida, Ideal Dúo, perfumador textil y vinagre de limpieza (1 L).</div>
+            </div>
+            <div class="product-card-footer">
+              <span class="product-card-volume">5 productos</span>
+              <span class="product-card-price"></span>
+            </div>
+          </div>
+
+          <div class="product-card reveal reveal-delay-2" data-category="hogar" data-cat="kits" data-id="kit-los-dos" style="--z:1">
+            <div class="product-card-category">Kits</div>
+            <div class="product-card-img">
+              <img src="Fotos%20Dona%20sol/kit-los-dos.svg" alt="Los dos: Cocina + Baño y Ropa" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-name">Los dos: Cocina + Baño y Ropa</div>
+              <div class="product-card-desc">El Kit Cocina y el Kit Baño y Ropa juntos.</div>
+            </div>
+            <div class="product-card-footer">
+              <span class="product-card-volume">9 productos</span>
+              <span class="product-card-price"></span>
+            </div>
+          </div>
+
+          <div class="product-card reveal reveal-delay-3" data-category="hogar" data-cat="kits" data-id="kit-5-colores" style="--z:1">
+            <div class="product-card-category">Kits</div>
+            <div class="product-card-img">
+              <img src="Fotos%20Dona%20sol/kit-5-colores.svg" alt="Sistema 5 Colores" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-name">Sistema 5 Colores</div>
+              <div class="product-card-desc">Lavandina, desodorante bactericida, desengrasante, multiuso cítrico y limpiavidrios (1 L), 5 microfibras de colores y cartel.</div>
+            </div>
+            <div class="product-card-footer">
+              <span class="product-card-volume">5 × 1L</span>
+              <span class="product-card-price"></span>
+            </div>
+          </div>
+
+          <div class="product-card reveal" data-category="hogar" data-cat="kits" data-id="kit-gondola" style="--z:1">
+            <div class="product-card-category">Kits</div>
+            <div class="product-card-img">
+              <img src="Fotos%20Dona%20sol/kit-gondola.svg" alt="Kit Góndola" />
+            </div>
+            <div class="product-card-body">
+              <div class="product-card-name">Kit Góndola</div>
+              <div class="product-card-desc">Caja de 12 botellas de 1 L: 4 lavandina, 4 shampoo, 2 Ideal Dúo y 2 multiuso cítrico.</div>
+            </div>
+            <div class="product-card-footer">
+              <span class="product-card-volume">12 × 1L</span>
+              <span class="product-card-price"></span>
+            </div>
+          </div>
+
 
           <!-- ── LIMPIEZA ── -->
           <div class="product-card reveal" data-category="hogar" data-cat="limpieza" data-id="multiuso" data-sizes="5L">
@@ -830,7 +908,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
   <script src="firebase-init.js"></script>
-  <script src="botellas.js"></script>
+  <script src="botellas.js?v=20261210b"></script>
 
   <!-- ── Precios + ajustes para catálogo personalizado ── -->
   <script>
@@ -874,7 +952,7 @@
           var preciosBase = baseDoc.exists ? (baseDoc.data() || {}) : {};
 
           // Merge: cliente overrides base
-          var merged = Object.assign({}, window.PRECIOS_BOTELLA || {}, preciosBase, preciosCliente);
+          var merged = Object.assign({}, window.PRECIOS_BOTELLA || {}, window.PRECIOS_KITS || {}, preciosBase, preciosCliente);
           window.preciosActuales = merged;
 
           // Update price on every card based on selected size (or single price)

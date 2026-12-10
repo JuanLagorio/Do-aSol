@@ -885,7 +885,15 @@
 
             if (card.dataset.sizes) {
               var sizes      = parseSizes(card.dataset.sizes);
-              var selectedKey = card.dataset.selectedSize || sizes[0].key;
+              // El tamaño elegido puede tener clave vacía (ej. "10L|"): no confundirlo con "sin elegir"
+              var selectedKey;
+              if ('selectedSize' in card.dataset) {
+                selectedKey = card.dataset.selectedSize;
+              } else {
+                var botellas = window.PRECIOS_BOTELLA || {};
+                var def = sizes.filter(function (s) { return !((id + '_' + s.key) in botellas); })[0] || sizes[0];
+                selectedKey = def.key;
+              }
               var precio     = merged[selectedKey ? id + '_' + selectedKey : id];
               if (precio != null) priceEl.textContent = formatPrecio(precio);
             } else {

@@ -147,6 +147,10 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
         if (z) imgWrap.style.setProperty('--z', z);
         else imgWrap.style.removeProperty('--z');
         imgWrap.toggleAttribute('data-cover', card.hasAttribute('data-cover'));
+        imgWrap.toggleAttribute('data-fondo', card.hasAttribute('data-fondo'));
+        const fondo = card.style.getPropertyValue('--fondo');
+        if (fondo) imgWrap.style.setProperty('--fondo', fondo);
+        else imgWrap.style.removeProperty('--fondo');
       }
       openModal(modalName, desc, img, modalVol, cartId, price);
     });
@@ -511,6 +515,24 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     });
   }
 
+  // Foto según el tamaño: las botellas con foto propia (botellas.js → FOTOS_BOTELLA)
+  function cambiarFoto(card, id, key) {
+    var img = card.querySelector('.product-card-img img');
+    if (!img) return;
+    if (!('fotoBase' in card.dataset)) {
+      card.dataset.fotoBase = img.getAttribute('src');
+      card.dataset.zBase = card.style.getPropertyValue('--z');
+    }
+    var f = (window.FOTOS_BOTELLA || {})[id + '_' + key];
+    if (typeof f === 'string') f = { img: f };
+    img.setAttribute('src', f ? f.img : card.dataset.fotoBase);
+    // Las fotos de botella son verticales: casi sin agrandar, para no cortar la tapa
+    var z = f ? (f.zoom || '1.05') : card.dataset.zBase;
+    if (z) card.style.setProperty('--z', z); else card.style.removeProperty('--z');
+    card.toggleAttribute('data-fondo', !!(f && f.fondo));
+    if (f && f.fondo) card.style.setProperty('--fondo', f.fondo); else card.style.removeProperty('--fondo');
+  }
+
   document.querySelectorAll('.product-card[data-sizes]').forEach(function(card) {
     var sizes   = parseSizes(card.dataset.sizes);
     var id      = card.dataset.id;
@@ -541,6 +563,7 @@ document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
         btn.classList.add('active');
         card.dataset.selectedSize      = s.key;
         card.dataset.selectedSizeLabel = s.label;
+        cambiarFoto(card, id, s.key);
 
         // Update displayed price
         if (window.preciosActuales) {

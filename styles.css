@@ -506,6 +506,10 @@ section { padding: 0; }
 }
 .product-card:hover .product-card-img img { transform: scale(calc(var(--z, 1.2) * 1.07)) rotate(-2deg); }
 /* data-cover: la foto llena el recuadro (fotos con fondo de color, igual que `cover` en productos.js) */
+/* Foto con fondo de color propio (botellas.js → fondo): entera, sobre ese mismo fondo */
+.product-card[data-fondo] .product-card-img, .pmodal-img-wrap[data-fondo] { background: var(--fondo); }
+.product-card[data-fondo] .product-card-img img, .pmodal-img-wrap[data-fondo] img { mix-blend-mode: normal; filter: none; }
+.product-card[data-fondo] .product-card-img::before, .pmodal-img-wrap[data-fondo]::before { display: none; }
 .product-card[data-cover] .product-card-img img { object-fit: cover; mix-blend-mode: normal; filter: none; --z: 1; }
 
 .product-card-body { padding: 14px 18px 0; flex: 1; }

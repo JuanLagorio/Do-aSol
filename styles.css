@@ -509,7 +509,8 @@ section { padding: 0; }
 /* Foto con fondo de color propio (botellas.js → fondo): entera, sobre ese mismo fondo */
 .product-card[data-fondo] .product-card-img, .pmodal-img-wrap[data-fondo] { background: var(--fondo); }
 .product-card[data-fondo] .product-card-img img, .pmodal-img-wrap[data-fondo] img { mix-blend-mode: normal; filter: none; }
-.product-card[data-fondo] .product-card-img::before, .pmodal-img-wrap[data-fondo]::before { display: none; }
+/* Los destellos van arriba de la foto y multiplicados: se ven igual sobre la foto y sobre el fondo */
+.product-card[data-fondo] .product-card-img::before, .pmodal-img-wrap[data-fondo]::before { z-index: 1; mix-blend-mode: multiply; }
 .product-card[data-cover] .product-card-img img { object-fit: cover; mix-blend-mode: normal; filter: none; --z: 1; }
 
 .product-card-body { padding: 14px 18px 0; flex: 1; }

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <!-- Imagen provisoria: se reemplaza por la foto del kit -->
-  <rect x="40" y="70" width="320" height="260" rx="34" fill="#2E7D4F"/>
-  <rect x="72" y="292" width="44" height="10" rx="5" fill="#D71920"/><rect x="124" y="292" width="44" height="10" rx="5" fill="#F7811E"/><rect x="176" y="292" width="44" height="10" rx="5" fill="#FFC629"/><rect x="228" y="292" width="44" height="10" rx="5" fill="#2E9E4F"/><rect x="280" y="292" width="44" height="10" rx="5" fill="#1E6FD9"/>
-  <text x="200" y="168" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="46" fill="#FFFFFF">Kit</text>
-  <text x="200" y="222" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="46" fill="#FFFFFF">Góndola</text>
-  <text x="200" y="266" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="#FFFFFF" opacity=".85">Caja de 12 botellas</text>
-</svg>
